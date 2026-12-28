@@ -2,16 +2,16 @@
 
 // ---- À modifier ici ----
 // Lien de l'installateur (à changer quand le repo GitHub passe en privé).
-const DOWNLOAD_URL = 'https://github.com/ThomasLpgs/VirtualDeck/releases/latest';
+const DOWNLOAD_URL = 'https://github.com/ThomasLpgs/PhantomDeck/releases/latest';
 // Dernière version publiée : le bouton télécharge directement son installateur.
-const LATEST_RELEASE_API = 'https://api.github.com/repos/ThomasLpgs/VirtualDeck/releases/latest';
-const INSTALLER_URL_PREFIX = 'https://github.com/ThomasLpgs/VirtualDeck/releases/download/';
-const INSTALLER_NAME = /^VirtualDeck-Setup-\d+\.\d+\.\d+\.exe$/;
+const LATEST_RELEASE_API = 'https://api.github.com/repos/ThomasLpgs/PhantomDeck/releases/latest';
+const INSTALLER_URL_PREFIX = 'https://github.com/ThomasLpgs/PhantomDeck/releases/download/';
+const INSTALLER_NAME = /^PhantomDeck-Setup-\d+\.\d+\.\d+\.exe$/;
 
 // Offre payante : prix et liens de paiement (Lemon Squeezy / Paddle).
 // Un lien vide affiche « Bientôt disponible ».
 const PLANS = {
-  pro: { monthly: 4.99, yearly: 49.99, checkout: { monthly: '', yearly: '' } },
+  pro: { monthly: 4.99, yearly: 49.99, lifetime: 99.99, checkout: { monthly: '', yearly: '', lifetime: '' } },
 };
 
 // Contenu provisoire de l'offre (clés de traduction ci-dessous).
@@ -27,7 +27,7 @@ const EN = {
   'nav.faq': 'FAQ',
   'nav.compare': 'Comparison',
   'nav.download': 'Download',
-  'hero.badge': 'Version 1.18 · Windows 10 and 11',
+  'hero.badge': 'Version 2.0 · Windows 10 and 11',
   'hero.title': 'The free Stream Deck alternative.',
   'hero.lead': 'A keyboard shortcut opens a grid of buttons under your mouse. One click switches your OBS scene, plays an animation or a sound, turns on your lights or opens an app.',
   'hero.cta': 'Download for free',
@@ -65,10 +65,11 @@ const EN = {
   'pricing.title': 'Free on PC. Premium for your phone.',
   'pricing.monthly': 'Monthly',
   'pricing.yearly': 'Yearly',
+  'pricing.lifetime': 'Lifetime',
   'pricing.save': '2 months free',
-  'pricing.note': 'No account: you get a license key by email to paste into VirtualDeck. Cancel anytime.',
+  'pricing.note': 'No account: you get a license key by email to paste into PhantomDeck. Cancel anytime.',
   'plan.free.name': 'Free',
-  'plan.free.desc': 'All of VirtualDeck on your PC, forever.',
+  'plan.free.desc': 'All of PhantomDeck on your PC, forever.',
   'plan.free.f1': 'Every action and integration',
   'plan.free.f2': 'Unlimited pages, templates and icons',
   'plan.free.f3': 'Updates included',
@@ -78,16 +79,18 @@ const EN = {
   'plan.buy': 'Subscribe',
   'per.month': '/ month',
   'per.year': '/ year',
+  'per.lifetime': 'one-time',
+  'sub.lifetime': 'Pay once, no subscription',
   'sub.yearly': 'That is {x} / month',
   'sub.monthly': 'Billed monthly',
   'pf.phoneInf': 'Phone deck, unlimited phones',
   'pf.allpc': 'Everything in Free',
   'pf.support': 'Priority support',
   'faq.title': 'Frequently asked questions',
-  'faq.q1': 'Is VirtualDeck really free?',
-  'faq.a1': 'Yes. Every feature on PC is free, with no time limit. Only the phone deck needs a subscription.',
+  'faq.q1': 'Is PhantomDeck really free?',
+  'faq.a1': 'Yes. Every feature on PC is free, with no time limit. Only the phone deck needs Premium: a subscription or a lifetime license.',
   'faq.q2': 'Do I need an account?',
-  'faq.a2': 'No. After purchase you get a license key by email. Paste it into VirtualDeck settings and phone mode unlocks.',
+  'faq.a2': 'No. After purchase you get a license key by email. Paste it into PhantomDeck settings and phone mode unlocks.',
   'faq.q3': 'Do I need to install an app on my phone?',
   'faq.a3': 'No. Scan the QR code with your camera and the deck opens in the browser. You can add it to your home screen like an app.',
   'faq.q4': 'Windows says "Windows protected your PC"',
@@ -95,7 +98,7 @@ const EN = {
   'faq.q5': 'How do I cancel my subscription?',
   'faq.a5': 'Anytime, from the link in your purchase receipt. Phone mode stays active until the end of the paid period.',
   'faq.q6': 'Do I need OBS or Streamlabs?',
-  'faq.a6': 'No. Without streaming software, VirtualDeck opens your apps, plays sounds, types keyboard shortcuts or text, controls your lights, mutes your mic and sets the volume of each app.',
+  'faq.a6': 'No. Without streaming software, PhantomDeck opens your apps, plays sounds, types keyboard shortcuts or text, controls your lights, mutes your mic and sets the volume of each app.',
   'faq.q7': 'Does the deck open on top of a game?',
   'faq.a7': 'Yes, if the game runs in windowed fullscreen (or borderless). The shortcut opens the grid under your mouse; click outside or press Esc to close it.',
   'faq.q8': 'Does the phone work on mobile data or away from home?',
@@ -103,14 +106,14 @@ const EN = {
   'faq.q12': 'The phone icon no longer opens',
   'faq.a12': "Your PC's address has probably changed, for example after your router restarted. Scan the QR code again and add the page back to your home screen. To stop it happening again, reserve a fixed IP address for your PC in your router settings (\"DHCP reservation\" or \"static lease\").",
   'faq.q9': 'Does it work on Mac or Linux?',
-  'faq.a9': 'Not yet: VirtualDeck runs on Windows 10 and 11 (64-bit). The phone deck works on both iPhone and Android.',
+  'faq.a9': 'Not yet: PhantomDeck runs on Windows 10 and 11 (64-bit). The phone deck works on both iPhone and Android.',
   'faq.q10': 'How is it different from an Elgato Stream Deck?',
-  'faq.a10': 'The Stream Deck is a box with physical buttons. VirtualDeck shows the buttons on your screen for free, or on your phone with Premium. The detailed comparison is on the Comparison page.',
+  'faq.a10': 'The Stream Deck is a box with physical buttons. PhantomDeck shows the buttons on your screen for free, or on your phone with Premium. The detailed comparison is on the Comparison page.',
   'faq.q11': 'Does my data go anywhere?',
   'faq.a11': 'No. No account, no ads, no usage statistics: your buttons and settings stay on your PC. You can export them to a backup file.',
   'faq.compare': 'See the comparison with Stream Deck, Touch Portal and Macro Deck →',
   'cmp.eyebrow': 'Comparison',
-  'cmp.title': 'VirtualDeck, Stream Deck, Touch Portal or Macro Deck?',
+  'cmp.title': 'PhantomDeck, Stream Deck, Touch Portal or Macro Deck?',
   'cmp.lead': 'Four ways to run your stream with buttons. Here is what sets them apart, honestly, including when another tool will suit you better.',
   'cmp.col.elgato': 'Stream Deck (Elgato)',
   'cmp.r1': 'Price on PC',
@@ -144,7 +147,7 @@ const EN = {
   'cmp.r5.tp': "See the publisher's site",
   'cmp.r5.md': 'Windows, macOS and Linux',
   'cmp.checked': 'Information gathered in November 2026 from the official sites. It may have changed since: check with each publisher.',
-  'cmp.why.eyebrow': 'Why VirtualDeck',
+  'cmp.why.eyebrow': 'Why PhantomDeck',
   'cmp.why.title': 'Made for streamers who do not want extra hardware.',
   'cmp.w1.t': 'Under your mouse, even in game',
   'cmp.w1.d': 'A shortcut opens the grid where you are, on top of games in windowed fullscreen. Click outside to close it.',
@@ -161,22 +164,55 @@ const EN = {
   'cmp.other.eyebrow': 'In all honesty',
   'cmp.other.title': 'When to pick something else',
   'cmp.o1': 'You want real physical buttons to press: an Elgato Stream Deck.',
-  'cmp.o2': 'You are on Mac or Linux: Macro Deck runs on all three, VirtualDeck only on Windows.',
+  'cmp.o2': 'You are on Mac or Linux: Macro Deck runs on all three, PhantomDeck only on Windows.',
   'cmp.o3': 'You need a specific plug-in that only exists elsewhere: their stores are bigger.',
-  'cmp.cta': 'Try VirtualDeck for free',
+  'cmp.cta': 'Try PhantomDeck for free',
   'cmp.cta2': 'Read the FAQ',
-  'cmp.tm': 'Stream Deck is a trademark of Elgato (Corsair). Touch Portal and Macro Deck belong to their publishers. VirtualDeck is not affiliated with any of them.',
+  'cmp.tm': 'Stream Deck is a trademark of Elgato (Corsair). Touch Portal and Macro Deck belong to their publishers. PhantomDeck is not affiliated with any of them.',
   'dl.title': 'Ready to try it?',
   'dl.lead': 'Download the installer, run it, and your deck is ready in a minute.',
   'dl.cta': 'Download for Windows',
   'dl.hint': 'Windows 10 and 11 · 64-bit',
   'footer.made': 'Made in France',
+  'footer.legal': 'Legal notice and privacy',
+  'lg.eyebrow': 'Legal information',
+  'lg.title': 'Legal notice and privacy',
+  'lg.lead': 'Who publishes PhantomDeck, who hosts this site, and what happens to your data. Short version: almost nothing is collected.',
+  'lg.pub.t': 'Publisher',
+  'lg.pub.1': 'The PhantomDeck website and software are published by Thomas Laspougeas, sole proprietor (entrepreneur individuel, EI), France.',
+  'lg.pub.2': 'SIRET (French business number): 133 852 780 00013',
+  'lg.pub.3': 'Address: [to be completed]',
+  'lg.pub.4': 'Contact: [e-mail to be completed]',
+  'lg.pub.5': 'Publication director: Thomas Laspougeas',
+  'lg.pub.6': 'VAT not applicable, article 293 B of the French General Tax Code.',
+  'lg.host.t': 'Hosting',
+  'lg.host.1': 'This site is hosted by GitHub Pages: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.',
+  'lg.ip.t': 'Intellectual property',
+  'lg.ip.1': 'The PhantomDeck name, the software, and the texts and images on this site belong to their publisher. Stream Deck is a trademark of Elgato (Corsair); other trademarks mentioned belong to their owners. PhantomDeck is not affiliated with any of them.',
+  'lg.site.t': 'Your data on this site',
+  'lg.site.1': 'No cookies, no analytics, no ads, no forms, no account.',
+  'lg.site.2': 'Your language choice is kept in your browser and never sent anywhere.',
+  'lg.site.3': 'As with any website, your IP address is seen by the technical services that display the page: GitHub (hosting, and finding the latest version to download) and Google Fonts (typeface). Both companies are in the United States.',
+  'lg.app.t': 'Your data in the app',
+  'lg.app.1': 'No account and no usage statistics: your buttons, settings and files stay on your PC.',
+  'lg.app.2': 'The app contacts GitHub to check whether an update exists.',
+  'lg.app.3': 'Services you connect yourself (OBS, Streamlabs, Philips Hue, Govee…) talk directly to the app, without going through any PhantomDeck server.',
+  'lg.app.4': 'Your phone connects to your PC over your Wi-Fi, never over the internet.',
+  'lg.pay.t': 'Premium (coming soon)',
+  'lg.pay.1': 'Payment will be handled by Lemon Squeezy, acting as the seller: it receives your payment details and sends you the invoice. The publisher of PhantomDeck never has access to your card.',
+  'lg.pay.2': 'The publisher receives order information from Lemon Squeezy (name, e-mail, country, subscription) to manage your license and answer you.',
+  'lg.pay.3': 'To check your license, the app sends your key to Lemon Squeezy at startup, then once a day.',
+  'lg.rights.t': 'Your rights',
+  'lg.rights.1': 'You can ask to access, correct or delete your data by writing to the contact address above. If the answer does not suit you, you can contact the French data protection authority, the CNIL (cnil.fr).',
+  'lg.updated': 'Last updated: 28 December 2026.',
 };
 
 const FR_EXTRA = {
   'plan.buy': "S'abonner",
   'per.month': '/ mois',
   'per.year': '/ an',
+  'per.lifetime': 'une fois',
+  'sub.lifetime': 'Un seul paiement, pas d\'abonnement',
   'sub.yearly': 'Soit {x} / mois',
   'sub.monthly': 'Facturé chaque mois',
   'pf.phoneInf': 'Deck sur téléphone, téléphones illimités',
@@ -210,9 +246,9 @@ function renderPlans() {
     const plan = PLANS[id];
     const price = plan[billing];
     card.querySelector('.amount').textContent = formatPrice(price);
-    card.querySelector('.per').textContent = t(billing === 'monthly' ? 'per.month' : 'per.year');
+    card.querySelector('.per').textContent = t({ monthly: 'per.month', yearly: 'per.year', lifetime: 'per.lifetime' }[billing]);
     card.querySelector('.plan-sub').textContent =
-      billing === 'yearly' ? t('sub.yearly').replace('{x}', formatPrice(price / 12)) : t('sub.monthly');
+      billing === 'yearly' ? t('sub.yearly').replace('{x}', formatPrice(price / 12)) : t(billing === 'lifetime' ? 'sub.lifetime' : 'sub.monthly');
 
     const list = card.querySelector('.checks');
     const check = document.querySelector('.checks .icon');

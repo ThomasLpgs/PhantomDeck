@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.github.com; script-src 'self'; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>VirtualDeck · L'alternative gratuite au Stream Deck pour Windows</title>
+  <title>PhantomDeck · L'alternative gratuite au Stream Deck pour Windows</title>
   <meta name="description" content="Un raccourci clavier ouvre une grille de boutons sous ta souris : scènes OBS, sons, lumières, programmes. Gratuit, sans compte." />
   <link rel="icon" href="assets/icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,7 +19,7 @@
     <div class="container nav-inner">
       <a class="brand" href="#top">
         <img src="assets/icon.png" alt="" width="28" height="28" />
-        <span>VirtualDeck</span>
+        <span>PhantomDeck</span>
       </a>
       <nav class="nav-links" aria-label="Navigation">
         <a href="#features" data-i18n="nav.features">Fonctionnalités</a>
@@ -38,7 +38,7 @@
   <main id="top">
     <section class="hero">
       <div class="container hero-inner">
-        <p class="badge"><span class="dot"></span><span data-i18n="hero.badge">Version 1.18 · Windows 10 et 11</span></p>
+        <p class="badge"><span class="dot"></span><span data-i18n="hero.badge">Version 2.0 · Windows 10 et 11</span></p>
         <h1 data-i18n="hero.title">L'alternative gratuite au Stream Deck.</h1>
         <p class="lead" data-i18n="hero.lead">Un raccourci clavier ouvre une grille de boutons sous ta souris. Un clic change de scène OBS, lance une animation, joue un son, allume tes lumières ou ouvre un programme.</p>
         <div class="cta-row">
@@ -113,7 +113,7 @@
           <a class="btn btn-primary" href="#pricing" data-i18n="phone.cta">Voir les offres</a>
         </div>
         <figure class="shot">
-          <img src="assets/screenshots/deck.png" alt="Le deck VirtualDeck" loading="lazy" />
+          <img src="assets/screenshots/deck.png" alt="Le deck PhantomDeck" loading="lazy" />
         </figure>
       </div>
     </section>
@@ -137,12 +137,13 @@
         <div class="billing" role="group" aria-label="Facturation">
           <button type="button" class="billing-btn is-active" data-billing="monthly" data-i18n="pricing.monthly">Mensuel</button>
           <button type="button" class="billing-btn" data-billing="yearly"><span data-i18n="pricing.yearly">Annuel</span> <span class="save" data-i18n="pricing.save">2 mois offerts</span></button>
+          <button type="button" class="billing-btn" data-billing="lifetime" data-i18n="pricing.lifetime">À vie</button>
         </div>
         <div class="grid plans">
           <article class="plan">
             <h3 data-i18n="plan.free.name">Gratuit</h3>
             <p class="price"><span class="amount">0 €</span></p>
-            <p class="plan-desc" data-i18n="plan.free.desc">Tout VirtualDeck sur ton PC, pour toujours.</p>
+            <p class="plan-desc" data-i18n="plan.free.desc">Tout PhantomDeck sur ton PC, pour toujours.</p>
             <ul class="checks">
               <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="plan.free.f1">Toutes les actions et intégrations</span></li>
               <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="plan.free.f2">Pages, modèles, icônes illimités</span></li>
@@ -159,7 +160,7 @@
             <a class="btn btn-primary buy" href="#" aria-disabled="true" data-i18n="plan.soon">Bientôt disponible</a>
           </article>
         </div>
-        <p class="hint center" data-i18n="pricing.note">Sans compte : tu reçois une clé de licence par e-mail à coller dans VirtualDeck. Résiliable à tout moment.</p>
+        <p class="hint center" data-i18n="pricing.note">Sans compte : tu reçois une clé de licence par e-mail à coller dans PhantomDeck. Résiliable à tout moment.</p>
       </div>
     </section>
 
@@ -167,17 +168,17 @@
       <div class="container narrow">
         <p class="eyebrow">FAQ</p>
         <h2 data-i18n="faq.title">Questions fréquentes</h2>
-        <details><summary data-i18n="faq.q1">Est-ce que VirtualDeck est vraiment gratuit ?</summary><p data-i18n="faq.a1">Oui. Toutes les fonctionnalités sur PC sont gratuites, sans limite de durée. Seul le deck sur téléphone demande un abonnement.</p></details>
-        <details><summary data-i18n="faq.q2">Faut-il créer un compte ?</summary><p data-i18n="faq.a2">Non. Après l'achat, tu reçois une clé de licence par e-mail. Tu la colles dans les réglages de VirtualDeck et le mode téléphone se débloque.</p></details>
+        <details><summary data-i18n="faq.q1">Est-ce que PhantomDeck est vraiment gratuit ?</summary><p data-i18n="faq.a1">Oui. Toutes les fonctionnalités sur PC sont gratuites, sans limite de durée. Seul le deck sur téléphone demande Premium : un abonnement ou une licence à vie.</p></details>
+        <details><summary data-i18n="faq.q2">Faut-il créer un compte ?</summary><p data-i18n="faq.a2">Non. Après l'achat, tu reçois une clé de licence par e-mail. Tu la colles dans les réglages de PhantomDeck et le mode téléphone se débloque.</p></details>
         <details><summary data-i18n="faq.q3">Faut-il installer une appli sur le téléphone ?</summary><p data-i18n="faq.a3">Non. Tu scannes le QR code avec l'appareil photo, le deck s'ouvre dans le navigateur. Tu peux l'ajouter à l'écran d'accueil comme une appli.</p></details>
         <details><summary data-i18n="faq.q4">Windows affiche « Windows a protégé votre ordinateur »</summary><p data-i18n="faq.a4">C'est normal pour une app indépendante non signée. Clique sur « Informations complémentaires » puis « Exécuter quand même ».</p></details>
         <details><summary data-i18n="faq.q5">Comment résilier mon abonnement ?</summary><p data-i18n="faq.a5">Depuis le lien reçu avec ton reçu d'achat, à tout moment. Le mode téléphone reste actif jusqu'à la fin de la période payée.</p></details>
-        <details><summary data-i18n="faq.q6">Faut-il OBS ou Streamlabs ?</summary><p data-i18n="faq.a6">Non. Sans logiciel de stream, VirtualDeck lance tes programmes, joue des sons, tape des raccourcis clavier ou du texte, pilote tes lumières, coupe ton micro et règle le son de chaque appli.</p></details>
+        <details><summary data-i18n="faq.q6">Faut-il OBS ou Streamlabs ?</summary><p data-i18n="faq.a6">Non. Sans logiciel de stream, PhantomDeck lance tes programmes, joue des sons, tape des raccourcis clavier ou du texte, pilote tes lumières, coupe ton micro et règle le son de chaque appli.</p></details>
         <details><summary data-i18n="faq.q7">Est-ce que le deck s'ouvre par-dessus un jeu ?</summary><p data-i18n="faq.a7">Oui, si le jeu est en plein écran fenêtré (ou fenêtré sans bordure). Le raccourci ouvre la grille sous ta souris, un clic à côté ou Échap la ferme.</p></details>
         <details><summary data-i18n="faq.q8">Le téléphone marche-t-il en 4G ou hors de chez moi ?</summary><p data-i18n="faq.a8">Non. Le téléphone et le PC doivent être sur le même wifi. Rien ne passe par internet, et aucun port n'est ouvert sur ta box.</p></details>
         <details><summary data-i18n="faq.q12">L'icône du téléphone ne s'ouvre plus</summary><p data-i18n="faq.a12">L'adresse du PC a sans doute changé, par exemple après un redémarrage de la box. Rescanne le QR code et rajoute la page à l'écran d'accueil. Pour que ça ne se reproduise pas, réserve une adresse IP fixe à ton PC dans les réglages de ta box (« bail DHCP statique » ou « réservation d'adresse »).</p></details>
-        <details><summary data-i18n="faq.q9">Ça marche sur Mac ou Linux ?</summary><p data-i18n="faq.a9">Pas pour l'instant : VirtualDeck fonctionne sur Windows 10 et 11 (64 bits). Le deck sur téléphone marche sur iPhone comme sur Android.</p></details>
-        <details><summary data-i18n="faq.q10">Quelle différence avec un Stream Deck d'Elgato ?</summary><p data-i18n="faq.a10">Le Stream Deck est un boîtier à boutons physiques. VirtualDeck affiche les boutons sur ton écran, gratuitement, ou sur ton téléphone avec Premium. Le comparatif détaillé est sur la page Comparatif.</p></details>
+        <details><summary data-i18n="faq.q9">Ça marche sur Mac ou Linux ?</summary><p data-i18n="faq.a9">Pas pour l'instant : PhantomDeck fonctionne sur Windows 10 et 11 (64 bits). Le deck sur téléphone marche sur iPhone comme sur Android.</p></details>
+        <details><summary data-i18n="faq.q10">Quelle différence avec un Stream Deck d'Elgato ?</summary><p data-i18n="faq.a10">Le Stream Deck est un boîtier à boutons physiques. PhantomDeck affiche les boutons sur ton écran, gratuitement, ou sur ton téléphone avec Premium. Le comparatif détaillé est sur la page Comparatif.</p></details>
         <details><summary data-i18n="faq.q11">Mes données partent-elles quelque part ?</summary><p data-i18n="faq.a11">Non. Pas de compte, pas de publicité, pas de statistiques d'utilisation : tes boutons et réglages restent sur ton PC. Tu peux les exporter dans un fichier de sauvegarde.</p></details>
         <p class="hint"><a class="link" href="comparatif.html" data-i18n="faq.compare">Voir le comparatif avec Stream Deck, Touch Portal et Macro Deck →</a></p>
       </div>
@@ -199,7 +200,7 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>© <span id="year"></span> VirtualDeck</span>
+      <span>© <span id="year"></span> PhantomDeck</span>
       <span class="muted" data-i18n="footer.made">Fait en France</span>
     </div>
   </footer>
